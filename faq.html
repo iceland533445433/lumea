@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вопросы и ответы — Lumea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Главная</a> / Вопросы и ответы</div>
+      <h1>Вопросы и ответы</h1>
+    </div>
+  </section>
+
+  <main class="wrap section">
+    <div class="faq" id="faq"></div>
+    <div class="center" style="margin-top:48px">
+      <p class="muted">Не нашли ответ?</p>
+      <a href="contact.html" class="btn">Напишите нам</a>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const FAQ = [
+      ["delivery", "Доставка", [
+        ["Сколько стоит доставка?", "Бесплатно при заказе от 3 000 ₽. Иначе — 350 ₽. Самовывоз из шоурума всегда бесплатный."],
+        ["Как быстро вы доставляете?", "По Москве курьером — 1–2 дня, по России почтой или в пункт выдачи — 3–7 дней."],
+        ["Можно ли отследить заказ?", "Да, после отправки мы пришлём трек-номер на e-mail. Статус заказов также виден в личном кабинете."],
+      ]],
+      ["returns", "Возврат и обмен", [
+        ["Можно ли вернуть товар?", "Невскрытые средства можно вернуть в течение 14 дней. Если средство не подошло после вскрытия — напишите нам, разберёмся индивидуально."],
+        ["Когда вернутся деньги?", "В течение 3–10 рабочих дней после получения возврата, тем же способом, которым вы платили."],
+      ]],
+      ["products", "Продукты и уход", [
+        ["Подходят ли средства для чувствительной кожи?", "Большинство формул протестированы на чувствительной коже. Смотрите пометки «Тип кожи» на странице товара."],
+        ["Можно ли сочетать витамин C и ниацинамид?", "Да, современные формулы можно использовать вместе. Для максимального эффекта наносите витамин C утром, а ниацинамид — вечером."],
+        ["Какой срок годности у средств?", "24 месяца в закрытой упаковке и 6–12 месяцев после вскрытия — точный срок указан значком на упаковке."],
+        ["Вы тестируете на животных?", "Никогда. Все средства cruelty free."],
+      ]],
+      ["payment", "Оплата", [
+        ["Какие способы оплаты доступны?", "Банковские карты, СБП и оплата при получении. Это учебный сайт, поэтому реальные платежи не проводятся."],
+        ["Как использовать промокод?", "Введите его в корзине в поле «Промокод». Попробуйте GLOW15 — скидка 15%."],
+      ]],
+    ];
+
+    function initPage() {
+      $("#faq").innerHTML = FAQ.map(([id, title, qs]) => `
+        <h3 id="${id}">${title}</h3>
+        ${qs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
+      `).join("");
+      // если пришли по ссылке faq.html#delivery — раскрываем первый вопрос раздела
+      const target = location.hash && $(location.hash);
+      if (target) { target.nextElementSibling.open = true; target.scrollIntoView(); }
+    }
+  </script>
+</body>
+</html>

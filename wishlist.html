@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Избранное — Lumea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Главная</a> / Избранное</div>
+      <h1>Избранное</h1>
+    </div>
+  </section>
+
+  <main class="wrap section">
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function render() {
+      const list = Wish.ids().map(getProduct);
+      $("#grid").innerHTML = list.length
+        ? list.map(productCard).join("")
+        : `<div class="empty" style="grid-column:1/-1">${ICONS.heart}<h2>Пока пусто</h2><p>Нажимайте ♥ на товарах, чтобы сохранить их здесь.</p><a class="btn" href="shop.html">В каталог</a></div>`;
+      initReveal();
+    }
+    function initPage() {
+      render();
+      document.addEventListener("wish:change", render); // убрали ♥ — товар пропал из списка
+    }
+  </script>
+</body>
+</html>

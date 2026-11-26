@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — Lumea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Главная</a> / <span id="crumb">Каталог</span></div>
+      <h1 id="title">Каталог</h1>
+    </div>
+  </section>
+
+  <main class="wrap shop">
+    <aside class="filters" id="filters">
+      <div>
+        <h4>Категории</h4>
+        <div class="filter-list" id="cat-list"></div>
+      </div>
+      <div>
+        <h4>Цена до: <span id="price-val"></span></h4>
+        <input type="range" class="range" id="price" min="500" max="5000" step="100">
+      </div>
+      <div>
+        <h4>Наличие скидки</h4>
+        <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="sale" style="accent-color:var(--green)"> Только со скидкой</label>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="reset">Сбросить фильтры</button>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn--ghost btn--sm filters-toggle" id="toggle-filters">Фильтры</button>
+          <input class="field" id="q" type="search" placeholder="Поиск по каталогу…" style="min-width:220px">
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="muted" id="count"></span>
+          <select class="field" id="sort">
+            <option value="popular">По популярности</option>
+            <option value="rating">По рейтингу</option>
+            <option value="cheap">Сначала дешевле</option>
+            <option value="expensive">Сначала дороже</option>
+            <option value="new">Новинки</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function initPage() {
+      // начальное состояние берём из адреса страницы: shop.html?cat=serums&q=крем
+      const state = {
+        cat: param("cat") || "all",
+        q: param("q") || "",
+        sort: param("sort") || "popular",
+        max: 5000,
+        sale: false,
+      };
+
+      const catList = $("#cat-list");
+      const all = [{ id: "all", name: "Все товары" }, ...CATEGORIES];
+      catList.innerHTML = all.map((c) => {
+        const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.cat === c.id).length;
+        return `<button data-cat="${c.id}"><span>${c.name}</span><span>${n}</span></button>`;
+      }).join("");
+
+      $("#q").value = state.q;
+      $("#sort").value = state.sort;
+      $("#price").value = state.max;
+
+      function render() {
+        let list = PRODUCTS.filter((p) =>
+          (state.cat === "all" || p.cat === state.cat) &&
+          p.price <= state.max &&
+          (!state.sale || p.oldPrice) &&
+          (!state.q || searchProducts(state.q).includes(p))
+        );
+        const sorters = {
+          popular: (a, b) => b.reviews - a.reviews,
+          rating: (a, b) => b.rating - a.rating,
+          cheap: (a, b) => a.price - b.price,
+          expensive: (a, b) => b.price - a.price,
+          new: (a, b) => (b.tag === "Новинка") - (a.tag === "Новинка") || b.id - a.id,
+        };
+        list.sort(sorters[state.sort]);
+
+        $$("button", catList).forEach((b) => b.classList.toggle("active", b.dataset.cat === state.cat));
+        $("#price-val").textContent = rub(state.max);
+        const catName = state.cat === "all" ? "Каталог" : getCategory(state.cat).name;
+        $("#title").textContent = state.q ? `Поиск: «${state.q}»` : catName;
+        $("#crumb").textContent = catName;
+        document.title = catName + " — Lumea";
+        $("#count").textContent = `${list.length} товаров`;
+
+        $("#grid").innerHTML = list.length
+          ? list.map(productCard).join("")
+          : `<div class="empty" style="grid-column:1/-1">${ICONS.search}<h3>Ничего не найдено</h3><p>Попробуйте изменить фильтры или запрос.</p></div>`;
+        initReveal();
+
+        // сохраняем фильтры в адресной строке, чтобы ссылкой можно было поделиться
+        const url = new URL(location);
+        ["cat", "q", "sort"].forEach((k) => {
+          const def = { cat: "all", q: "", sort: "popular" }[k];
+          state[k] && state[k] !== def ? url.searchParams.set(k, state[k]) : url.searchParams.delete(k);
+        });
+        history.replaceState(null, "", url);
+      }
+
+      catList.onclick = (e) => { const b = e.target.closest("[data-cat]"); if (b) { state.cat = b.dataset.cat; render(); } };
+      $("#q").oninput = (e) => { state.q = e.target.value.trim(); render(); };
+      $("#sort").onchange = (e) => { state.sort = e.target.value; render(); };
+      $("#price").oninput = (e) => { state.max = Number(e.target.value); render(); };
+      $("#sale").onchange = (e) => { state.sale = e.target.checked; render(); };
+      $("#reset").onclick = () => {
+        Object.assign(state, { cat: "all", q: "", sort: "popular", max: 5000, sale: false });
+        $("#q").value = ""; $("#sort").value = "popular"; $("#price").value = 5000; $("#sale").checked = false;
+        render();
+      };
+      $("#toggle-filters").onclick = () => $("#filters").classList.toggle("open");
+
+      render();
+    }
+  </script>
+</body>
+</html>
