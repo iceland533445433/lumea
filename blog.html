@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Блог — Lumea</title>
+  <title>Journal | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / Блог</div>
-      <h1>Журнал о красоте</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / Journal</div>
+      <h1>The skincare journal</h1>
     </div>
   </section>
 
@@ -25,7 +25,7 @@
 
   <div class="modal" id="modal">
     <div class="modal__box">
-      <button class="icon-btn modal__close" data-close aria-label="Закрыть"></button>
+      <button class="icon-btn modal__close" data-close aria-label="Close"></button>
       <div id="modal-body"></div>
     </div>
   </div>
@@ -40,10 +40,10 @@
         <article class="post reveal" data-post="${p.id}" tabindex="0">
           ${img(p.img, 700, p.title)}
           <div class="post__body">
-            <div class="post__meta">${p.date} · ${p.read} чтения</div>
+            <div class="post__meta">${p.date} · ${p.read} read</div>
             <h3>${p.title}</h3>
             <p class="muted" style="margin:0">${p.text[0].slice(0, 110)}…</p>
-            <span class="link-arrow" style="display:inline-block;margin-top:12px">Читать</span>
+            <span class="link-arrow" style="display:inline-block;margin-top:12px">Read</span>
           </div>
         </article>`).join("");
 
@@ -53,10 +53,10 @@
         const p = POSTS.find((x) => x.id === Number(id));
         $("#modal-body").innerHTML = `${img(p.img, 1200, p.title)}
           <div class="modal__content">
-            <div class="post__meta">${p.date} · ${p.read} чтения</div>
+            <div class="post__meta">${p.date} · ${p.read} read</div>
             <h2>${p.title}</h2>
             ${p.text.map((t) => `<p>${t}</p>`).join("")}
-            <a href="shop.html" class="btn btn--sm">Подобрать уход</a>
+            <a href="shop.html" class="btn btn--sm">Find your routine</a>
           </div>`;
         modal.classList.add("open");
         history.replaceState(null, "", "#post-" + id);

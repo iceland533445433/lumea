@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Товар — Lumea</title>
+  <title>Product | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 
   <section class="section section--tint" id="related-wrap">
     <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">Дополните уход</span><h2>Вам может понравиться</h2></div></div>
+      <div class="section-head"><div><span class="eyebrow">Complete your routine</span><h2>You may also like</h2></div></div>
       <div class="grid" id="related"></div>
     </div>
   </section>
@@ -31,63 +31,63 @@
       const root = $("#root");
 
       if (!p) {
-        root.innerHTML = `<div class="empty">${ICONS.search}<h2>Товар не найден</h2><p>Возможно, он закончился или ссылка устарела.</p><a class="btn" href="shop.html">В каталог</a></div>`;
+        root.innerHTML = `<div class="empty">${ICONS.search}<h2>Product not found</h2><p>It may be sold out, or the link is out of date.</p><a class="btn" href="shop.html">Back to shop</a></div>`;
         $("#related-wrap").remove();
         return;
       }
 
       const cat = getCategory(p.cat);
-      document.title = `${p.name} — Lumea`;
+      document.title = `${p.name} | Lumea`;
 
       root.innerHTML = `
-        <div class="crumbs" style="padding-top:24px"><a href="index.html">Главная</a> / <a href="shop.html?cat=${cat.id}">${cat.name}</a> / ${p.name}</div>
+        <div class="crumbs" style="padding-top:24px"><a href="index.html">Home</a> / <a href="shop.html?cat=${cat.id}">${cat.name}</a> / ${p.name}</div>
         <div class="product">
           <div class="product__gallery">
             <div class="product__main">${img(p.imgs[0], 1000, p.name)}</div>
-            <div class="thumbs">${p.imgs.map((id, i) => `<button class="${i ? "" : "active"}" data-img="${id}">${img(id, 200)}</button>`).join("")}</div>
+            <div class="thumbs">${p.imgs.map((id, i) => `<button class="${i ? "" : "active"}" data-img="${i}">${img(id, 200)}</button>`).join("")}</div>
           </div>
           <div class="product__info">
             <span class="eyebrow">${cat.name} · ${p.volume}</span>
             <h1 style="font-size:clamp(34px,4vw,48px)">${p.name}</h1>
-            <div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.reviews} отзывов</small></div>
-            <span class="price">${rub(p.price)}${p.oldPrice ? `<s>${rub(p.oldPrice)}</s>` : ""}</span>
+            <div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.reviews} reviews</small></div>
+            <span class="price">${money(p.price)}${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ""}</span>
             <p>${p.desc}</p>
             <div class="chips">${p.skin.map((s) => `<span class="chip">${s}</span>`).join("")}</div>
             <div class="buy-row">
               <div class="qty">
-                <button data-step="-1" aria-label="Меньше">−</button>
+                <button data-step="-1" aria-label="Decrease">−</button>
                 <input id="qty" type="number" value="1" min="1" max="99">
-                <button data-step="1" aria-label="Больше">+</button>
+                <button data-step="1" aria-label="Increase">+</button>
               </div>
-              <button class="btn" id="buy">${ICONS.bag.replace("<svg", '<svg width="18" height="18"')} Добавить в корзину</button>
-              <button class="icon-btn ${Wish.has(p.id) ? "on" : ""} card__fav" style="position:static;border:1px solid var(--line)" data-wish="${p.id}" aria-label="В избранное">${ICONS.heart}</button>
+              <button class="btn" id="buy">${ICONS.bag.replace("<svg", '<svg width="18" height="18"')} Add to cart</button>
+              <button class="icon-btn ${Wish.has(p.id) ? "on" : ""} card__fav" style="position:static;border:1px solid var(--line)" data-wish="${p.id}" aria-label="Add to wishlist">${ICONS.heart}</button>
             </div>
             <div class="mini-perks">
-              <div>${ICONS.truck} Бесплатно от 3 000 ₽</div>
-              <div>${ICONS.return} Возврат 14 дней</div>
-              <div>${ICONS.leaf} Чистая формула</div>
+              <div>${ICONS.truck} Free over ${money(FREE_SHIPPING)}</div>
+              <div>${ICONS.return} 14-day returns</div>
+              <div>${ICONS.leaf} Clean formula</div>
               <div>${ICONS.bunny} Cruelty free</div>
             </div>
             <div class="tabs">
               <div class="tabs__nav">
-                <button class="active" data-tab="0">Состав</button>
-                <button data-tab="1">Применение</button>
-                <button data-tab="2">Доставка</button>
+                <button class="active" data-tab="0">Ingredients</button>
+                <button data-tab="1">How to use</button>
+                <button data-tab="2">Shipping</button>
               </div>
               <div class="tabs__body" id="tab-body"></div>
             </div>
           </div>
         </div>`;
 
-      // галерея
+      // gallery (thumbs store the index: drawn images are long data URLs)
       $(".thumbs").onclick = (e) => {
         const b = e.target.closest("[data-img]");
         if (!b) return;
         $$(".thumbs button").forEach((x) => x.classList.toggle("active", x === b));
-        $(".product__main").innerHTML = img(b.dataset.img, 1000, p.name);
+        $(".product__main").innerHTML = img(p.imgs[b.dataset.img], 1000, p.name);
       };
 
-      // количество
+      // quantity
       const qty = $("#qty");
       $(".qty").onclick = (e) => {
         const b = e.target.closest("[data-step]");
@@ -95,11 +95,11 @@
       };
       $("#buy").onclick = () => Cart.add(p.id, Math.max(1, Math.min(99, Number(qty.value) || 1)));
 
-      // вкладки
+      // tabs
       const tabs = [
-        `<p>Ключевые компоненты:</p><div class="chips">${p.ingredients.map((i) => `<span class="chip">${i}</span>`).join("")}</div><p>Без парабенов, сульфатов, силиконов и искусственных красителей.</p>`,
+        `<p>Key ingredients:</p><div class="chips">${p.ingredients.map((i) => `<span class="chip">${i}</span>`).join("")}</div><p>Free from parabens, sulfates, silicones and artificial dyes.</p>`,
         `<p>${p.usage}</p>`,
-        `<p>Курьером по Москве — 1–2 дня, по России — 3–7 дней. Бесплатно при заказе от 3 000 ₽, иначе 350 ₽. Самовывоз из шоурума — бесплатно.</p>`,
+        `<p>Standard shipping takes 3–5 business days, express 1–2 days. Free on orders over ${money(FREE_SHIPPING)}, otherwise ${money(SHIPPING_PRICE)}. Showroom pickup is always free.</p>`,
       ];
       const showTab = (i) => {
         $$(".tabs__nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab == i));
@@ -108,13 +108,13 @@
       $(".tabs__nav").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); };
       showTab(0);
 
-      // похожие товары
+      // related products
       const related = PRODUCTS.filter((x) => x.id !== p.id)
         .sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat) || b.reviews - a.reviews)
         .slice(0, 4);
       $("#related").innerHTML = related.map(productCard).join("");
 
-      // запоминаем просмотренные
+      // remember recently viewed
       store.set("viewed", [p.id, ...store.get("viewed", []).filter((x) => x !== p.id)].slice(0, 8));
     }
   </script>

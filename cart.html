@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Корзина — Lumea</title>
+  <title>Cart | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / Корзина</div>
-      <h1>Корзина</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / Cart</div>
+      <h1>Your cart</h1>
     </div>
   </section>
 
@@ -31,7 +31,7 @@
       const root = $("#root");
 
       if (!items.length) {
-        root.innerHTML = `<div class="empty" style="padding:80px 20px">${ICONS.bag}<h2>Корзина пуста</h2><p>Самое время выбрать что-нибудь для сияющей кожи.</p><a class="btn" href="shop.html">Перейти в каталог</a></div>`;
+        root.innerHTML = `<div class="empty" style="padding:80px 20px">${ICONS.bag}<h2>Your cart is empty</h2><p>A good moment to pick something for glowing skin.</p><a class="btn" href="shop.html">Go to shop</a></div>`;
         return;
       }
 
@@ -49,41 +49,41 @@
                 <a href="product.html?id=${p.id}">${img(p.imgs[0], 200, p.name)}</a>
                 <div>
                   <a href="product.html?id=${p.id}"><b>${p.name}</b></a>
-                  <div class="muted">${p.volume} · ${rub(p.price)}</div>
+                  <div class="muted">${p.volume} · ${money(p.price)}</div>
                 </div>
                 <div class="cart-item__right">
                   <div class="qty">
-                    <button data-dec="${p.id}" aria-label="Меньше">−</button>
+                    <button data-dec="${p.id}" aria-label="Decrease">−</button>
                     <input type="number" value="${qty}" min="1" max="99" data-qty="${p.id}">
-                    <button data-inc="${p.id}" aria-label="Больше">+</button>
+                    <button data-inc="${p.id}" aria-label="Increase">+</button>
                   </div>
-                  <b>${rub(p.price * qty)}</b>
-                  <button class="remove" data-remove="${p.id}">Удалить</button>
+                  <b>${money(p.price * qty)}</b>
+                  <button class="remove" data-remove="${p.id}">Remove</button>
                 </div>
               </div>`;
             }).join("")}
             <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap">
-              <a href="shop.html" class="btn btn--ghost btn--sm">← Продолжить покупки</a>
-              <button class="btn btn--ghost btn--sm" id="clear">Очистить корзину</button>
+              <a href="shop.html" class="btn btn--ghost btn--sm">← Keep shopping</a>
+              <button class="btn btn--ghost btn--sm" id="clear">Clear cart</button>
             </div>
           </div>
 
           <aside class="summary">
-            <h3>Ваш заказ</h3>
-            <div class="muted" style="font-size:13px">${left ? `До бесплатной доставки: <b>${rub(left)}</b>` : "🎉 Доставка бесплатная!"}</div>
+            <h3>Order summary</h3>
+            <div class="muted" style="font-size:13px">${left ? `Add <b>${money(left)}</b> more for free shipping` : "🎉 You've got free shipping!"}</div>
             <div class="progress"><div style="width:${pct}%"></div></div>
-            <div class="sum-row"><span>Товары (${Cart.count()})</span><span>${rub(t.subtotal)}</span></div>
-            ${t.pct ? `<div class="sum-row" style="color:var(--rose)"><span>Скидка ${t.code} (−${t.pct}%)</span><span>−${rub(t.discount)}</span></div>` : ""}
-            <div class="sum-row"><span>Доставка</span><span>${t.shipping ? rub(t.shipping) : "Бесплатно"}</span></div>
-            <div class="sum-row total"><span>Итого</span><span>${rub(t.total)}</span></div>
+            <div class="sum-row"><span>Items (${Cart.count()})</span><span>${money(t.subtotal)}</span></div>
+            ${t.pct ? `<div class="sum-row" style="color:var(--rose)"><span>Discount ${t.code} (−${t.pct}%)</span><span>−${money(t.discount)}</span></div>` : ""}
+            <div class="sum-row"><span>Shipping</span><span>${t.shipping ? money(t.shipping) : "Free"}</span></div>
+            <div class="sum-row total"><span>Total</span><span>${money(t.total)}</span></div>
 
             <form class="promo-form" id="promo">
-              <input class="field" placeholder="Промокод" value="${t.code || ""}">
-              <button class="btn btn--ghost btn--sm">${t.code ? "Убрать" : "Применить"}</button>
+              <input class="field" placeholder="Promo code" value="${t.code || ""}">
+              <button class="btn btn--ghost btn--sm">${t.code ? "Remove" : "Apply"}</button>
             </form>
             <div id="promo-msg"></div>
-            <a href="checkout.html" class="btn btn--block">Оформить заказ</a>
-            <p class="muted center" style="font-size:12px;margin:12px 0 0">Попробуйте промокод <b>GLOW15</b></p>
+            <a href="checkout.html" class="btn btn--block">Checkout</a>
+            <p class="muted center" style="font-size:12px;margin:12px 0 0">Try the code <b>GLOW15</b></p>
           </aside>
         </div>`;
     }
@@ -95,8 +95,8 @@
       root.addEventListener("click", (e) => {
         const d = e.target.closest("[data-dec],[data-inc],[data-remove],#clear");
         if (!d) return;
-        if (d.id === "clear") { if (confirm("Удалить все товары из корзины?")) Cart.clear(); }
-        else if (d.dataset.remove) { Cart.remove(Number(d.dataset.remove)); toast("Товар удалён"); }
+        if (d.id === "clear") { if (confirm("Remove all items from your cart?")) Cart.clear(); }
+        else if (d.dataset.remove) { Cart.remove(Number(d.dataset.remove)); toast("Item removed"); }
         else {
           const id = Number(d.dataset.dec || d.dataset.inc);
           const item = Cart.items().find((i) => i.id === id);
@@ -117,9 +117,9 @@
         if (PROMOS[code]) {
           store.set("promo", code);
           render();
-          toast(`Промокод ${code} применён: −${PROMOS[code]}%`);
+          toast(`Code ${code} applied: −${PROMOS[code]}%`);
         } else {
-          $("#promo-msg").innerHTML = `<div class="note note--err">Такого промокода нет</div>`;
+          $("#promo-msg").innerHTML = `<div class="note note--err">That code doesn't exist</div>`;
         }
       });
     }

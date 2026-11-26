@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Личный кабинет — Lumea</title>
+  <title>My account | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / Личный кабинет</div>
-      <h1>Личный кабинет</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / My account</div>
+      <h1>My account</h1>
     </div>
   </section>
 
@@ -26,24 +26,24 @@
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>
   <script>
-    /* ВНИМАНИЕ: это учебная имитация входа.
-       Настоящий сайт хранит пользователей на сервере, а пароли — только в зашифрованном виде.
-       Здесь пароль вообще не сохраняется — мы запоминаем только имя и e-mail в браузере. */
+    /* NOTE: this is a demo login.
+       A real site keeps users on a server and stores only hashed passwords.
+       Here the password is never saved: only the name and email stay in the browser. */
 
     function renderAuth(mode = "login") {
       $("#root").innerHTML = `
         <div class="auth">
           <div class="auth-tabs">
-            <button data-mode="login" class="${mode === "login" ? "active" : ""}">Вход</button>
-            <button data-mode="register" class="${mode === "register" ? "active" : ""}">Регистрация</button>
+            <button data-mode="login" class="${mode === "login" ? "active" : ""}">Sign in</button>
+            <button data-mode="register" class="${mode === "register" ? "active" : ""}">Create account</button>
           </div>
           <form class="fieldset" id="auth" novalidate>
-            ${mode === "register" ? `<div class="form-group" style="margin-bottom:14px"><label>Имя</label><input class="field" name="name"></div>` : ""}
-            <div class="form-group" style="margin-bottom:14px"><label>E-mail</label><input class="field" type="email" name="email"></div>
-            <div class="form-group" style="margin-bottom:14px"><label>Пароль</label><input class="field" type="password" name="password" autocomplete="${mode === "login" ? "current-password" : "new-password"}"></div>
+            ${mode === "register" ? `<div class="form-group" style="margin-bottom:14px"><label>Name</label><input class="field" name="name"></div>` : ""}
+            <div class="form-group" style="margin-bottom:14px"><label>Email</label><input class="field" type="email" name="email"></div>
+            <div class="form-group" style="margin-bottom:14px"><label>Password</label><input class="field" type="password" name="password" autocomplete="${mode === "login" ? "current-password" : "new-password"}"></div>
             <div id="msg"></div>
-            <button class="btn btn--block">${mode === "login" ? "Войти" : "Создать аккаунт"}</button>
-            <p class="muted center" style="font-size:12px;margin:12px 0 0">Учебный режим: пароль нигде не сохраняется.</p>
+            <button class="btn btn--block">${mode === "login" ? "Sign in" : "Create account"}</button>
+            <p class="muted center" style="font-size:12px;margin:12px 0 0">Demo mode: the password is never saved.</p>
           </form>
         </div>`;
 
@@ -58,12 +58,12 @@
         f.password.classList.toggle("invalid", !passOk);
         if (f.name) f.name.classList.toggle("invalid", !nameOk);
         if (!emailOk || !passOk || !nameOk) {
-          $("#msg").innerHTML = `<div class="note note--err">Проверьте поля: e-mail${mode === "register" ? ", имя" : ""} и пароль (не короче 6 символов)</div>`;
+          $("#msg").innerHTML = `<div class="note note--err">Check your email${mode === "register" ? ", name" : ""} and password (at least 6 characters)</div>`;
           return;
         }
         const name = mode === "register" ? f.name.value.trim() : f.email.value.split("@")[0];
         store.set("user", { name, email: f.email.value.trim() });
-        toast(`Добро пожаловать, ${escapeHtml(name)}!`);
+        toast(`Welcome, ${escapeHtml(name)}!`);
         render();
       };
     }
@@ -73,30 +73,30 @@
       $("#root").innerHTML = `
         <div class="cart">
           <div>
-            <h2>Мои заказы</h2>
+            <h2>My orders</h2>
             ${orders.length ? orders.map((o) => `
               <div class="order">
-                <div class="order__head"><b>Заказ ${o.number}</b><span class="status">Принят</span></div>
-                <div class="muted" style="font-size:13px">${o.date} · ${o.delivery} · ${o.items.reduce((s, i) => s + i.qty, 0)} шт.</div>
+                <div class="order__head"><b>Order ${o.number}</b><span class="status">Received</span></div>
+                <div class="muted" style="font-size:13px">${o.date} · ${o.delivery} · ${o.items.reduce((s, i) => s + i.qty, 0)} items</div>
                 <div class="mini-list" style="margin:12px 0 6px">
                   ${o.items.map((i) => { const p = getProduct(i.id); return p ? `<div>${img(p.imgs[0], 100)}<span>${p.name} × ${i.qty}</span></div>` : ""; }).join("")}
                 </div>
-                <div class="sum-row" style="padding:0"><span>Итого</span><b>${rub(o.total)}</b></div>
+                <div class="sum-row" style="padding:0"><span>Total</span><b>${money(o.total)}</b></div>
               </div>`).join("")
-            : `<div class="empty">${ICONS.bag}<p>Заказов пока нет.</p><a class="btn" href="shop.html">Сделать первый заказ</a></div>`}
+            : `<div class="empty">${ICONS.bag}<p>No orders yet.</p><a class="btn" href="shop.html">Place your first order</a></div>`}
           </div>
           <aside class="summary">
             <div class="avatar" style="width:64px;height:64px;font-size:24px;margin-bottom:12px">${escapeHtml(user.name[0].toUpperCase())}</div>
             <h3>${escapeHtml(user.name)}</h3>
             <p class="muted">${escapeHtml(user.email)}</p>
-            <div class="sum-row"><span>Заказов</span><b>${orders.length}</b></div>
-            <div class="sum-row"><span>В избранном</span><b>${Wish.ids().length}</b></div>
-            <div class="sum-row"><span>Потрачено</span><b>${rub(orders.reduce((s, o) => s + o.total, 0))}</b></div>
-            <a href="wishlist.html" class="btn btn--ghost btn--block" style="margin:16px 0 10px">Избранное</a>
-            <button class="btn btn--block" id="logout">Выйти</button>
+            <div class="sum-row"><span>Orders</span><b>${orders.length}</b></div>
+            <div class="sum-row"><span>In wishlist</span><b>${Wish.ids().length}</b></div>
+            <div class="sum-row"><span>Total spent</span><b>${money(orders.reduce((s, o) => s + o.total, 0))}</b></div>
+            <a href="wishlist.html" class="btn btn--ghost btn--block" style="margin:16px 0 10px">Wishlist</a>
+            <button class="btn btn--block" id="logout">Sign out</button>
           </aside>
         </div>`;
-      $("#logout").onclick = () => { store.set("user", null); toast("Вы вышли из аккаунта"); render(); };
+      $("#logout").onclick = () => { store.set("user", null); toast("You've signed out"); render(); };
     }
 
     function render() {

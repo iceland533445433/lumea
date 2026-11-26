@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Контакты — Lumea</title>
+  <title>Contact | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,34 +14,34 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / Контакты</div>
-      <h1>Свяжитесь с нами</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+      <h1>Get in touch</h1>
     </div>
   </section>
 
   <main class="wrap contact">
     <div class="contact-info" id="info">
-      <p class="muted">Поможем подобрать уход, ответим на вопросы о заказе или просто поболтаем о коже. Отвечаем в течение рабочего дня.</p>
+      <p class="muted">We'll help you build a routine, answer questions about your order, or just talk skin. We reply within one business day.</p>
     </div>
 
     <form class="fieldset" id="form" novalidate>
-      <h3>Напишите нам</h3>
+      <h3>Send us a message</h3>
       <div class="form-grid">
-        <div class="form-group"><label>Имя *</label><input class="field" name="name"></div>
-        <div class="form-group"><label>E-mail *</label><input class="field" name="email" type="email"></div>
+        <div class="form-group"><label>Name *</label><input class="field" name="name"></div>
+        <div class="form-group"><label>Email *</label><input class="field" name="email" type="email"></div>
         <div class="form-group full">
-          <label>Тема</label>
+          <label>Topic</label>
           <select class="field" name="topic">
-            <option>Подбор ухода</option>
-            <option>Вопрос о заказе</option>
-            <option>Сотрудничество</option>
-            <option>Другое</option>
+            <option>Routine advice</option>
+            <option>Order question</option>
+            <option>Partnership</option>
+            <option>Other</option>
           </select>
         </div>
-        <div class="form-group full"><label>Сообщение *</label><textarea class="field" name="message" rows="5"></textarea></div>
+        <div class="form-group full"><label>Message *</label><textarea class="field" name="message" rows="5"></textarea></div>
       </div>
       <div id="msg"></div>
-      <button class="btn" style="margin-top:14px">Отправить</button>
+      <button class="btn" style="margin-top:14px">Send</button>
     </form>
   </main>
 
@@ -52,12 +52,12 @@
   <script>
     function initPage() {
       $("#info").insertAdjacentHTML("beforeend", [
-        ["phone", "Телефон", "+7 (900) 123-45-67"],
-        ["mail", "E-mail", "hello@lumea.example"],
-        ["pin", "Шоурум", "Москва, ул. Цветочная, 12"],
-        ["clock", "Часы работы", "Пн–Сб: 10:00–20:00"],
+        ["phone", "Phone", "+1 (555) 010-0123"],
+        ["mail", "Email", "hello@lumea.example"],
+        ["pin", "Showroom", "12 Flower St, Portland, OR"],
+        ["clock", "Opening hours", "Mon–Sat: 10am–8pm"],
       ].map(([i, b, s]) => `<div>${ICONS[i]}<span><b>${b}</b><br><span class="muted">${s}</span></span></div>`).join("")
-        + `<div class="map">${ICONS.pin.replace("<svg", '<svg width="28" height="28"')} Здесь может быть карта</div>`);
+        + `<div class="map">${ICONS.pin.replace("<svg", '<svg width="28" height="28"')} Map goes here</div>`);
 
       const form = $("#form");
       form.addEventListener("submit", (e) => {
@@ -68,15 +68,15 @@
         check("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value));
         check("message", form.message.value.trim().length >= 5);
         if (errs.length) {
-          $("#msg").innerHTML = `<div class="note note--err">Пожалуйста, заполните отмеченные поля</div>`;
+          $("#msg").innerHTML = `<div class="note note--err">Please fill in the highlighted fields</div>`;
           return;
         }
         const messages = store.get("messages", []);
         messages.push({ name: form.name.value, email: form.email.value, topic: form.topic.value, message: form.message.value, date: new Date().toISOString() });
         store.set("messages", messages);
         form.reset();
-        $("#msg").innerHTML = `<div class="note">Спасибо! Сообщение сохранено — мы ответим в течение дня.</div>`;
-        toast("Сообщение отправлено");
+        $("#msg").innerHTML = `<div class="note">Thanks! Your message is saved and we'll reply within a day.</div>`;
+        toast("Message sent");
       });
     }
   </script>

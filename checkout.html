@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Оформление заказа — Lumea</title>
+  <title>Checkout | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 
   <section class="page-head" id="head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / <a href="cart.html">Корзина</a> / Оформление</div>
-      <h1>Оформление заказа</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</div>
+      <h1>Checkout</h1>
     </div>
   </section>
 
@@ -27,9 +27,9 @@
   <script src="js/app.js"></script>
   <script>
     const DELIVERY = [
-      { id: "courier", name: "Курьер", note: "1–2 дня по Москве", price: null },
-      { id: "post", name: "Почта / ПВЗ", note: "3–7 дней по России", price: null },
-      { id: "pickup", name: "Самовывоз из шоурума", note: "ул. Цветочная, 12 — бесплатно", price: 0 },
+      { id: "courier", name: "Express", note: "1–2 business days", price: null },
+      { id: "post", name: "Standard", note: "3–5 business days", price: null },
+      { id: "pickup", name: "Showroom pickup", note: "12 Flower St, free", price: 0 },
     ];
 
     function shippingFor(method, t) {
@@ -40,7 +40,7 @@
       const root = $("#root");
       const items = Cart.items();
       if (!items.length) {
-        root.innerHTML = `<div class="empty" style="padding:80px 20px">${ICONS.bag}<h2>Корзина пуста</h2><p>Добавьте товары, чтобы оформить заказ.</p><a class="btn" href="shop.html">В каталог</a></div>`;
+        root.innerHTML = `<div class="empty" style="padding:80px 20px">${ICONS.bag}<h2>Your cart is empty</h2><p>Add some products to check out.</p><a class="btn" href="shop.html">Go to shop</a></div>`;
         return;
       }
 
@@ -50,48 +50,48 @@
         <form class="cart" id="form" novalidate>
           <div>
             <div class="fieldset">
-              <h3>1. Контактные данные</h3>
+              <h3>1. Contact details</h3>
               <div class="form-grid">
-                <div class="form-group"><label>Имя *</label><input class="field" name="name" value="${escapeHtml(user.name || "")}" required></div>
-                <div class="form-group"><label>Телефон *</label><input class="field" name="phone" type="tel" placeholder="+7 900 000-00-00" required></div>
-                <div class="form-group full"><label>E-mail *</label><input class="field" name="email" type="email" value="${escapeHtml(user.email || "")}" required></div>
+                <div class="form-group"><label>Name *</label><input class="field" name="name" value="${escapeHtml(user.name || "")}" required></div>
+                <div class="form-group"><label>Phone *</label><input class="field" name="phone" type="tel" placeholder="+1 555 000 0000" required></div>
+                <div class="form-group full"><label>Email *</label><input class="field" name="email" type="email" value="${escapeHtml(user.email || "")}" required></div>
               </div>
             </div>
             <div class="fieldset">
-              <h3>2. Доставка</h3>
+              <h3>2. Shipping</h3>
               <div class="options" id="delivery">
                 ${DELIVERY.map((d, i) => `<label class="option"><input type="radio" name="delivery" value="${d.id}" ${i ? "" : "checked"}><span><b>${d.name}</b><br><small class="muted">${d.note}</small></span></label>`).join("")}
               </div>
               <div class="form-grid" id="address" style="margin-top:16px">
-                <div class="form-group"><label>Город *</label><input class="field" name="city" required></div>
-                <div class="form-group"><label>Индекс</label><input class="field" name="zip" inputmode="numeric"></div>
-                <div class="form-group full"><label>Улица, дом, квартира *</label><input class="field" name="street" required></div>
-                <div class="form-group full"><label>Комментарий курьеру</label><textarea class="field" name="comment" rows="2"></textarea></div>
+                <div class="form-group"><label>City *</label><input class="field" name="city" required></div>
+                <div class="form-group"><label>ZIP code</label><input class="field" name="zip" inputmode="numeric"></div>
+                <div class="form-group full"><label>Street address *</label><input class="field" name="street" required></div>
+                <div class="form-group full"><label>Delivery notes</label><textarea class="field" name="comment" rows="2"></textarea></div>
               </div>
             </div>
             <div class="fieldset">
-              <h3>3. Оплата</h3>
+              <h3>3. Payment</h3>
               <div class="options">
-                <label class="option"><input type="radio" name="pay" value="card" checked><span><b>Картой онлайн</b><br><small class="muted">Учебная имитация — деньги не списываются</small></span></label>
-                <label class="option"><input type="radio" name="pay" value="sbp"><span><b>СБП</b><br><small class="muted">Оплата по QR-коду</small></span></label>
-                <label class="option"><input type="radio" name="pay" value="cash"><span><b>При получении</b><br><small class="muted">Картой или наличными</small></span></label>
+                <label class="option"><input type="radio" name="pay" value="card" checked><span><b>Card</b><br><small class="muted">Demo only: no money is charged</small></span></label>
+                <label class="option"><input type="radio" name="pay" value="paypal"><span><b>PayPal</b><br><small class="muted">Demo only</small></span></label>
+                <label class="option"><input type="radio" name="pay" value="cash"><span><b>Pay on pickup</b><br><small class="muted">Card or cash at the showroom</small></span></label>
               </div>
             </div>
             <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px" class="muted">
               <input type="checkbox" name="agree" required style="accent-color:var(--green);margin-top:3px">
-              <span>Я согласен(а) с условиями обработки персональных данных (учебный сайт — данные остаются только в вашем браузере)</span>
+              <span>I agree to the privacy policy (demo site: your data stays in your browser only)</span>
             </label>
           </div>
 
           <aside class="summary">
-            <h3>Ваш заказ</h3>
+            <h3>Order summary</h3>
             <div class="mini-list">
-              ${items.map(({ id, qty }) => { const p = getProduct(id); return `<div>${img(p.imgs[0], 100)}<span>${p.name} × ${qty}</span><b>${rub(p.price * qty)}</b></div>`; }).join("")}
+              ${items.map(({ id, qty }) => { const p = getProduct(id); return `<div>${img(p.imgs[0], 100)}<span>${p.name} × ${qty}</span><b>${money(p.price * qty)}</b></div>`; }).join("")}
             </div>
             <div id="sum"></div>
             <div id="form-msg"></div>
-            <button class="btn btn--block" type="submit">Подтвердить заказ</button>
-            <a href="cart.html" class="muted center" style="display:block;font-size:13px;margin-top:12px">← Вернуться в корзину</a>
+            <button class="btn btn--block" type="submit">Place order</button>
+            <a href="cart.html" class="muted center" style="display:block;font-size:13px;margin-top:12px">← Back to cart</a>
           </aside>
         </form>`;
 
@@ -102,23 +102,23 @@
         const method = form.delivery.value;
         const ship = shippingFor(method, t);
         $("#sum").innerHTML = `
-          <div class="sum-row"><span>Товары</span><span>${rub(t.subtotal)}</span></div>
-          ${t.pct ? `<div class="sum-row" style="color:var(--rose)"><span>Скидка ${t.code}</span><span>−${rub(t.discount)}</span></div>` : ""}
-          <div class="sum-row"><span>Доставка</span><span>${ship ? rub(ship) : "Бесплатно"}</span></div>
-          <div class="sum-row total"><span>Итого</span><span>${rub(t.subtotal - t.discount + ship)}</span></div>`;
+          <div class="sum-row"><span>Items</span><span>${money(t.subtotal)}</span></div>
+          ${t.pct ? `<div class="sum-row" style="color:var(--rose)"><span>Discount ${t.code}</span><span>−${money(t.discount)}</span></div>` : ""}
+          <div class="sum-row"><span>Shipping</span><span>${ship ? money(ship) : "Free"}</span></div>
+          <div class="sum-row total"><span>Total</span><span>${money(t.subtotal - t.discount + ship)}</span></div>`;
         $("#address").style.display = method === "pickup" ? "none" : "";
         return t.subtotal - t.discount + ship;
       }
       form.addEventListener("change", renderSum);
       renderSum();
 
-      // проверка полей
+      // field checks
       const rules = {
-        name: (v) => v.trim().length >= 2 || "Введите имя",
-        phone: (v) => v.replace(/\D/g, "").length >= 10 || "Введите телефон полностью",
-        email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Проверьте e-mail",
-        city: (v) => form.delivery.value === "pickup" || v.trim().length >= 2 || "Укажите город",
-        street: (v) => form.delivery.value === "pickup" || v.trim().length >= 3 || "Укажите адрес",
+        name: (v) => v.trim().length >= 2 || "Enter your name",
+        phone: (v) => v.replace(/\D/g, "").length >= 10 || "Enter your full phone number",
+        email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Check your email",
+        city: (v) => form.delivery.value === "pickup" || v.trim().length >= 2 || "Enter your city",
+        street: (v) => form.delivery.value === "pickup" || v.trim().length >= 3 || "Enter your address",
       };
 
       form.addEventListener("submit", (e) => {
@@ -135,14 +135,14 @@
           }
         });
         if (!form.agree.checked) { ok = false; }
-        $("#form-msg").innerHTML = ok ? "" : `<div class="note note--err">${form.agree.checked ? "Заполните обязательные поля" : "Заполните поля и подтвердите согласие"}</div>`;
+        $("#form-msg").innerHTML = ok ? "" : `<div class="note note--err">${form.agree.checked ? "Please fill in the required fields" : "Please fill in the fields and accept the policy"}</div>`;
         if (!ok) { $(".invalid", form)?.focus(); return; }
 
-        // создаём заказ
+        // create the order
         const total = renderSum();
         const order = {
           number: "LM-" + String(Date.now()).slice(-6),
-          date: new Date().toLocaleDateString("ru-RU"),
+          date: new Date().toLocaleDateString("en-US"),
           items: Cart.items(),
           total,
           delivery: DELIVERY.find((d) => d.id === form.delivery.value).name,
@@ -157,12 +157,12 @@
         root.innerHTML = `
           <div class="success">
             <div class="success__icon">${ICONS.check}</div>
-            <span class="eyebrow">Заказ ${order.number}</span>
-            <h1 style="font-size:46px">Спасибо, ${escapeHtml(order.name)}!</h1>
-            <p class="muted">Мы получили ваш заказ на сумму <b>${rub(order.total)}</b>. Подтверждение отправим на ${escapeHtml(order.email)} (на учебном сайте письмо не отправляется).</p>
+            <span class="eyebrow">Order ${order.number}</span>
+            <h1 style="font-size:46px">Thank you, ${escapeHtml(order.name)}!</h1>
+            <p class="muted">We've received your order for <b>${money(order.total)}</b>. A confirmation would go to ${escapeHtml(order.email)} (this demo site doesn't send emails).</p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
-              <a href="account.html" class="btn btn--ghost">Мои заказы</a>
-              <a href="shop.html" class="btn">Продолжить покупки</a>
+              <a href="account.html" class="btn btn--ghost">My orders</a>
+              <a href="shop.html" class="btn">Keep shopping</a>
             </div>
           </div>`;
         scrollTo(0, 0);

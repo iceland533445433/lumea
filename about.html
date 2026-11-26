@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>О нас — Lumea</title>
+  <title>About | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / О нас</div>
-      <h1>Наша история</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / About</div>
+      <h1>Our story</h1>
     </div>
   </section>
 
@@ -23,14 +23,14 @@
     <section class="section">
       <div class="wrap two-col">
         <div class="reveal">
-          <span class="eyebrow">Природа. Наука. Вы.</span>
-          <h2>Уход, в котором нет ничего лишнего</h2>
-          <p class="muted">Lumea появилась в 2021 году на маленькой кухне, где мы смешивали первые сыворотки для себя и друзей. Нам хотелось простого: косметики, которая действительно работает, честно рассказывает о составе и бережно относится к планете.</p>
-          <p class="muted">Сегодня каждую формулу разрабатывают технологи вместе с дерматологами, а все средства проходят клинические тесты на переносимость. Но философия осталась прежней: меньше шагов, больше пользы.</p>
-          <a href="shop.html" class="btn">Посмотреть средства</a>
+          <span class="eyebrow">Nature. Science. You.</span>
+          <h2>Skincare with nothing extra</h2>
+          <p class="muted">Lumea started in 2021 in a tiny kitchen, where we mixed our first serums for ourselves and our friends. We wanted something simple: skincare that actually works, is honest about what's inside and is kind to the planet.</p>
+          <p class="muted">Today every formula is developed by chemists together with dermatologists, and every product goes through clinical tolerance testing. The idea hasn't changed: fewer steps, more benefit.</p>
+          <a href="shop.html" class="btn">See the products</a>
         </div>
         <div class="rounded-img reveal" style="aspect-ratio:4/5">
-          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=80&auto=format&fit=crop" alt="Уход за кожей" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=80&auto=format&fit=crop" alt="Facial massage" loading="lazy">
         </div>
       </div>
     </section>
@@ -41,7 +41,7 @@
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><div><span class="eyebrow">Наши ценности</span><h2>Во что мы верим</h2></div></div>
+        <div class="section-head"><div><span class="eyebrow">Our values</span><h2>What we believe in</h2></div></div>
         <div class="values" id="values"></div>
       </div>
     </section>
@@ -49,16 +49,16 @@
     <section class="section section--tint">
       <div class="wrap two-col">
         <div class="rounded-img reveal" style="aspect-ratio:1">
-          <img src="https://images.unsplash.com/photo-1600428877878-1a0fd85beda8?w=900&q=80&auto=format&fit=crop" alt="Лаборатория Lumea" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=900&q=80&auto=format&fit=crop" alt="Towel, brush and soap" loading="lazy">
         </div>
         <div class="reveal">
-          <span class="eyebrow">Как мы создаём формулы</span>
-          <h2>От идеи до флакона — 12 месяцев</h2>
+          <span class="eyebrow">How we make formulas</span>
+          <h2>From idea to bottle in 12 months</h2>
           <ol class="muted" style="padding-left:20px;display:grid;gap:10px">
-            <li><b style="color:var(--ink)">Исследование.</b> Изучаем научные данные об ингредиентах.</li>
-            <li><b style="color:var(--ink)">Разработка.</b> Создаём десятки вариантов формулы.</li>
-            <li><b style="color:var(--ink)">Тестирование.</b> Проверка у дерматологов и на добровольцах.</li>
-            <li><b style="color:var(--ink)">Упаковка.</b> Стекло и перерабатываемый картон.</li>
+            <li><b style="color:var(--ink)">Research.</b> We study the science behind each ingredient.</li>
+            <li><b style="color:var(--ink)">Development.</b> We make dozens of versions of every formula.</li>
+            <li><b style="color:var(--ink)">Testing.</b> Dermatologists and volunteers try it first.</li>
+            <li><b style="color:var(--ink)">Packaging.</b> Glass and recyclable paper.</li>
           </ol>
         </div>
       </div>
@@ -71,15 +71,15 @@
   <script src="js/app.js"></script>
   <script>
     function initPage() {
-      $("#stats").innerHTML = [["5", "лет на рынке"], ["16", "средств в линейке"], ["25 000+", "довольных клиентов"], ["4.9", "средний рейтинг"]]
+      $("#stats").innerHTML = [["5", "years in business"], ["16", "products in the line"], ["25,000+", "happy customers"], ["4.9", "average rating"]]
         .map(([b, s]) => `<div class="reveal"><b>${b}</b><span>${s}</span></div>`).join("");
       $("#values").innerHTML = [
-        ["leaf", "Чистые формулы", "Без парабенов, сульфатов, силиконов и искусственных отдушек."],
-        ["flask", "Доказанная эффективность", "Только ингредиенты с подтверждённым действием в рабочих концентрациях."],
-        ["bunny", "Без жестокости", "Мы никогда не тестируем на животных и не используем животные компоненты."],
-        ["recycle", "Забота о планете", "Стеклянные флаконы, перерабатываемая упаковка и программа сдачи тары."],
-        ["drop", "Для всех типов кожи", "Мягкие формулы, подходящие даже чувствительной коже."],
-        ["shield", "Честность", "Полный состав на сайте и понятные инструкции по применению."],
+        ["leaf", "Clean formulas", "No parabens, sulfates, silicones or artificial fragrance."],
+        ["flask", "Proven results", "Only ingredients with proven effects, at doses that work."],
+        ["bunny", "Cruelty free", "We never test on animals and use no animal-derived ingredients."],
+        ["recycle", "Care for the planet", "Glass bottles, recyclable packaging and an empties return program."],
+        ["drop", "For all skin types", "Gentle formulas that suit even sensitive skin."],
+        ["shield", "Honesty", "Full ingredient lists on the site and clear instructions."],
       ].map(([i, b, s]) => `<div class="value reveal">${ICONS[i]}<h3>${b}</h3><p class="muted" style="margin:0">${s}</p></div>`).join("");
     }
   </script>

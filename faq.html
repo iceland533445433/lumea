@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Вопросы и ответы — Lumea</title>
+  <title>FAQ | Lumea</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,16 +14,16 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html">Главная</a> / Вопросы и ответы</div>
-      <h1>Вопросы и ответы</h1>
+      <div class="crumbs"><a href="index.html">Home</a> / FAQ</div>
+      <h1>Questions and answers</h1>
     </div>
   </section>
 
   <main class="wrap section">
     <div class="faq" id="faq"></div>
     <div class="center" style="margin-top:48px">
-      <p class="muted">Не нашли ответ?</p>
-      <a href="contact.html" class="btn">Напишите нам</a>
+      <p class="muted">Didn't find your answer?</p>
+      <a href="contact.html" class="btn">Message us</a>
     </div>
   </main>
 
@@ -32,34 +32,34 @@
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>
   <script>
-    const FAQ = [
-      ["delivery", "Доставка", [
-        ["Сколько стоит доставка?", "Бесплатно при заказе от 3 000 ₽. Иначе — 350 ₽. Самовывоз из шоурума всегда бесплатный."],
-        ["Как быстро вы доставляете?", "По Москве курьером — 1–2 дня, по России почтой или в пункт выдачи — 3–7 дней."],
-        ["Можно ли отследить заказ?", "Да, после отправки мы пришлём трек-номер на e-mail. Статус заказов также виден в личном кабинете."],
-      ]],
-      ["returns", "Возврат и обмен", [
-        ["Можно ли вернуть товар?", "Невскрытые средства можно вернуть в течение 14 дней. Если средство не подошло после вскрытия — напишите нам, разберёмся индивидуально."],
-        ["Когда вернутся деньги?", "В течение 3–10 рабочих дней после получения возврата, тем же способом, которым вы платили."],
-      ]],
-      ["products", "Продукты и уход", [
-        ["Подходят ли средства для чувствительной кожи?", "Большинство формул протестированы на чувствительной коже. Смотрите пометки «Тип кожи» на странице товара."],
-        ["Можно ли сочетать витамин C и ниацинамид?", "Да, современные формулы можно использовать вместе. Для максимального эффекта наносите витамин C утром, а ниацинамид — вечером."],
-        ["Какой срок годности у средств?", "24 месяца в закрытой упаковке и 6–12 месяцев после вскрытия — точный срок указан значком на упаковке."],
-        ["Вы тестируете на животных?", "Никогда. Все средства cruelty free."],
-      ]],
-      ["payment", "Оплата", [
-        ["Какие способы оплаты доступны?", "Банковские карты, СБП и оплата при получении. Это учебный сайт, поэтому реальные платежи не проводятся."],
-        ["Как использовать промокод?", "Введите его в корзине в поле «Промокод». Попробуйте GLOW15 — скидка 15%."],
-      ]],
-    ];
-
     function initPage() {
+      const FAQ = [
+        ["delivery", "Shipping", [
+          ["How much is shipping?", `Free on orders over ${money(FREE_SHIPPING)}, otherwise ${money(SHIPPING_PRICE)}. Showroom pickup is always free.`],
+          ["How fast do you ship?", "Express takes 1–2 business days, standard 3–5 business days."],
+          ["Can I track my order?", "Yes. Once it ships, we email you a tracking number. You can also see order status in your account."],
+        ]],
+        ["returns", "Returns and exchanges", [
+          ["Can I return a product?", "Unopened products can be returned within 14 days. If an opened product didn't suit you, message us and we'll sort it out."],
+          ["When will I get my money back?", "Within 3–10 business days after we receive the return, to the same payment method."],
+        ]],
+        ["products", "Products and routines", [
+          ["Are the products OK for sensitive skin?", "Most formulas are tested on sensitive skin. Check the skin type tags on each product page."],
+          ["Can I use vitamin C with niacinamide?", "Yes, modern formulas work fine together. For the best effect, use vitamin C in the morning and niacinamide in the evening."],
+          ["What's the shelf life?", "24 months unopened and 6–12 months after opening. The exact time is shown by an icon on the pack."],
+          ["Do you test on animals?", "Never. All our products are cruelty free."],
+        ]],
+        ["payment", "Payment", [
+          ["Which payment methods do you take?", "Cards, PayPal and pay on pickup. This is a demo site, so no real payments are made."],
+          ["How do I use a promo code?", "Enter it in the Promo code field in your cart. Try GLOW15 for 15% off."],
+        ]],
+      ];
+
       $("#faq").innerHTML = FAQ.map(([id, title, qs]) => `
         <h3 id="${id}">${title}</h3>
         ${qs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
       `).join("");
-      // если пришли по ссылке faq.html#delivery — раскрываем первый вопрос раздела
+      // coming from faq.html#delivery opens the first question of that section
       const target = location.hash && $(location.hash);
       if (target) { target.nextElementSibling.open = true; target.scrollIntoView(); }
     }

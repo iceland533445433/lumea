@@ -1,9 +1,9 @@
 /* =========================================================
-   Общий код для всех страниц:
-   шапка, подвал, корзина, избранное, поиск, уведомления.
+   Shared code for every page:
+   header, footer, cart, wishlist, search, toasts.
    ========================================================= */
 
-/* ---------- Иконки (SVG) ---------- */
+/* ---------- Icons (SVG) ---------- */
 const ICONS = {
   logo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c0-6 0-11 0-11M12 10C12 6 9 3 5 3c0 4 3 7 7 7zM12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -33,20 +33,20 @@ const ICONS = {
   vk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9c1 4 3 6 5 6V12c1 0 2 1 3 3h1.5c-.5-2-2-3-2.5-3.5 1-.5 2-2 2.5-3.5H15c-.5 1.5-2 3-3 3V9h-1.5v5"/></svg>',
 };
 
-/* ---------- Утилиты ---------- */
+/* ---------- Helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const rub = (n) => n.toLocaleString("ru-RU") + " ₽";
+const money = (n) => "$" + n.toLocaleString("en-US");
 const getProduct = (id) => PRODUCTS.find((p) => p.id === Number(id));
 const getCategory = (id) => CATEGORIES.find((c) => c.id === id);
 const param = (name) => new URLSearchParams(location.search).get(name);
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const stars = (r) => "★".repeat(Math.round(r)) + "☆".repeat(5 - Math.round(r));
-/* если фото не загрузилось — показываем фирменный фон */
+/* if a photo fails to load, show the brand background */
 const IMG_FALLBACK = "this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22><rect width=%2210%22 height=%2210%22 fill=%22%23e8dcc9%22/></svg>'";
 const img = (id, w, alt = "") => `<img src="${IMG(id, w)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="${IMG_FALLBACK}">`;
 
-/* ---------- Хранилище (localStorage) ---------- */
+/* ---------- Storage (localStorage) ---------- */
 const store = {
   get(key, def) {
     try { return JSON.parse(localStorage.getItem("lumea_" + key)) ?? def; } catch { return def; }
@@ -56,7 +56,7 @@ const store = {
   },
 };
 
-/* ---------- Корзина ---------- */
+/* ---------- Cart ---------- */
 const Cart = {
   items() { return store.get("cart", []).filter((i) => getProduct(i.id)); },
   save(items) { store.set("cart", items); updateBadges(); },
@@ -67,7 +67,7 @@ const Cart = {
     else items.push({ id, qty });
     this.save(items);
     const p = getProduct(id);
-    toast(`«${p.name}» в корзине. <a href="cart.html">Открыть</a>`);
+    toast(`${p.name} added to cart. <a href="cart.html">View</a>`);
   },
   setQty(id, qty) {
     const items = this.items().map((i) => (i.id === id ? { ...i, qty: Math.max(1, Math.min(99, qty)) } : i));
@@ -79,9 +79,9 @@ const Cart = {
   subtotal() { return this.items().reduce((s, i) => s + getProduct(i.id).price * i.qty, 0); },
 };
 
-/* Правила магазина */
-const FREE_SHIPPING = 3000;
-const SHIPPING_PRICE = 350;
+/* Store rules */
+const FREE_SHIPPING = 50;
+const SHIPPING_PRICE = 6;
 const PROMOS = { GLOW15: 15, LUMEA10: 10 };
 
 function totals() {
@@ -93,7 +93,7 @@ function totals() {
   return { subtotal, code: pct ? code : null, pct, discount, shipping, total: subtotal - discount + shipping };
 }
 
-/* ---------- Избранное ---------- */
+/* ---------- Wishlist ---------- */
 const Wish = {
   ids() { return store.get("wish", []).filter((id) => getProduct(id)); },
   has(id) { return this.ids().includes(id); },
@@ -103,12 +103,12 @@ const Wish = {
     ids = on ? [...ids, id] : ids.filter((x) => x !== id);
     store.set("wish", ids);
     updateBadges();
-    toast(on ? 'Добавлено в избранное. <a href="wishlist.html">Смотреть</a>' : "Удалено из избранного");
+    toast(on ? 'Saved to wishlist. <a href="wishlist.html">View</a>' : "Removed from wishlist");
     return on;
   },
 };
 
-/* ---------- Уведомления ---------- */
+/* ---------- Toasts ---------- */
 function toast(html) {
   let box = $(".toasts");
   if (!box) { box = document.createElement("div"); box.className = "toasts"; document.body.append(box); }
@@ -124,7 +124,7 @@ function updateBadges() {
   $$("[data-badge=wish]").forEach((b) => { const n = Wish.ids().length; b.textContent = n; b.dataset.n = n; });
 }
 
-/* ---------- Карточка товара (используется везде) ---------- */
+/* ---------- Product card (used everywhere) ---------- */
 function productCard(p) {
   const tagClass = p.tag && p.tag.startsWith("-") ? "card__tag card__tag--sale" : "card__tag";
   return `
@@ -133,20 +133,20 @@ function productCard(p) {
       ${img(p.imgs[0], 600, p.name)}
       ${p.tag ? `<span class="${tagClass}">${p.tag}</span>` : ""}
     </a>
-    <button class="icon-btn card__fav ${Wish.has(p.id) ? "on" : ""}" data-wish="${p.id}" aria-label="В избранное">${ICONS.heart}</button>
+    <button class="icon-btn card__fav ${Wish.has(p.id) ? "on" : ""}" data-wish="${p.id}" aria-label="Add to wishlist">${ICONS.heart}</button>
     <div class="card__body">
       <a class="card__title" href="product.html?id=${p.id}">${p.name}</a>
       <div class="stars">${stars(p.rating)}<small>${p.rating} (${p.reviews})</small></div>
       <div class="card__desc">${p.short}</div>
       <div class="card__row">
-        <span class="price">${rub(p.price)}${p.oldPrice ? `<s>${rub(p.oldPrice)}</s>` : ""}</span>
-        <button class="btn btn--sm" data-add="${p.id}">В корзину</button>
+        <span class="price">${money(p.price)}${p.oldPrice ? `<s>${money(p.oldPrice)}</s>` : ""}</span>
+        <button class="btn btn--sm" data-add="${p.id}">Add to cart</button>
       </div>
     </div>
   </article>`;
 }
 
-/* Один обработчик кликов на весь сайт для кнопок «В корзину» и «♥» */
+/* One click handler for every "Add to cart" and "♥" button on the site */
 document.addEventListener("click", (e) => {
   const add = e.target.closest("[data-add]");
   if (add) { e.preventDefault(); Cart.add(Number(add.dataset.add)); return; }
@@ -159,14 +159,14 @@ document.addEventListener("click", (e) => {
   }
 });
 
-/* ---------- Шапка и подвал ---------- */
+/* ---------- Header and footer ---------- */
 const NAV = [
-  ["index.html", "Главная"],
-  ["shop.html", "Каталог"],
-  ["about.html", "О нас"],
-  ["blog.html", "Блог"],
-  ["faq.html", "Вопросы"],
-  ["contact.html", "Контакты"],
+  ["index.html", "Home"],
+  ["shop.html", "Shop"],
+  ["about.html", "About"],
+  ["blog.html", "Journal"],
+  ["faq.html", "FAQ"],
+  ["contact.html", "Contact"],
 ];
 
 function renderLayout() {
@@ -175,32 +175,32 @@ function renderLayout() {
 
   const header = $("#header");
   if (header) header.outerHTML = `
-    <div class="topbar">Бесплатная доставка от ${rub(FREE_SHIPPING)} · Промокод <b>GLOW15</b> — скидка 15%</div>
+    <div class="topbar">Free shipping over ${money(FREE_SHIPPING)} · Use code <b>GLOW15</b> for 15% off</div>
     <header class="header">
       <div class="wrap header__in">
-        <button class="icon-btn burger" aria-label="Меню" data-open-drawer>${ICONS.menu}</button>
+        <button class="icon-btn burger" aria-label="Menu" data-open-drawer>${ICONS.menu}</button>
         <a href="index.html" class="logo">${ICONS.logo}Lumea</a>
         <nav class="nav">${navLinks}</nav>
         <div class="header__icons">
-          <button class="icon-btn" aria-label="Поиск" data-open-search>${ICONS.search}</button>
-          <a class="icon-btn hide-m" href="account.html" aria-label="Аккаунт">${ICONS.user}</a>
-          <a class="icon-btn" href="wishlist.html" aria-label="Избранное">${ICONS.heart}<span class="badge" data-badge="wish"></span></a>
-          <a class="icon-btn" href="cart.html" aria-label="Корзина">${ICONS.bag}<span class="badge" data-badge="cart"></span></a>
+          <button class="icon-btn" aria-label="Search" data-open-search>${ICONS.search}</button>
+          <a class="icon-btn hide-m" href="account.html" aria-label="Account">${ICONS.user}</a>
+          <a class="icon-btn" href="wishlist.html" aria-label="Wishlist">${ICONS.heart}<span class="badge" data-badge="wish"></span></a>
+          <a class="icon-btn" href="cart.html" aria-label="Cart">${ICONS.bag}<span class="badge" data-badge="cart"></span></a>
         </div>
       </div>
     </header>
     <div class="drawer">
       <div class="drawer__bg" data-close-drawer></div>
       <div class="drawer__panel">
-        <button class="icon-btn" style="align-self:flex-end" data-close-drawer aria-label="Закрыть">${ICONS.close}</button>
-        ${navLinks}<a href="account.html">Аккаунт</a>
+        <button class="icon-btn" style="align-self:flex-end" data-close-drawer aria-label="Close">${ICONS.close}</button>
+        ${navLinks}<a href="account.html">Account</a>
       </div>
     </div>
     <div class="search-overlay">
-      <button class="icon-btn search-close" data-close-search aria-label="Закрыть">${ICONS.close}</button>
+      <button class="icon-btn search-close" data-close-search aria-label="Close">${ICONS.close}</button>
       <form action="shop.html">
-        <input name="q" placeholder="Найти средство…" autocomplete="off">
-        <button class="btn">Найти</button>
+        <input name="q" placeholder="Find a product…" autocomplete="off">
+        <button class="btn">Search</button>
       </form>
       <div class="search-results"></div>
     </div>`;
@@ -210,12 +210,12 @@ function renderLayout() {
     <section class="newsletter">
       <div class="wrap newsletter__in">
         <div>
-          <h2>Сияйте каждый день</h2>
-          <p>Подпишитесь — пришлём советы по уходу и скидку 10% на первый заказ.</p>
+          <h2>Glow every day</h2>
+          <p>Subscribe for skincare tips and 10% off your first order.</p>
         </div>
         <form class="subscribe" data-subscribe>
-          <input type="email" placeholder="Ваш e-mail" required>
-          <button class="btn">Подписаться</button>
+          <input type="email" placeholder="Your email" required>
+          <button class="btn">Subscribe</button>
         </form>
       </div>
     </section>
@@ -224,50 +224,49 @@ function renderLayout() {
         <div class="footer__grid">
           <div>
             <a href="index.html" class="logo">${ICONS.logo}Lumea</a>
-            <p class="muted" style="margin-top:12px">Чистая косметика с доказанной эффективностью. Для сияющей кожи каждый день.</p>
+            <p class="muted" style="margin-top:12px">Clean skincare that's proven to work. For glowing skin every day.</p>
             <div class="socials">
               <a class="icon-btn" href="#" aria-label="Instagram">${ICONS.ig}</a>
               <a class="icon-btn" href="#" aria-label="Telegram">${ICONS.tg}</a>
-              <a class="icon-btn" href="#" aria-label="ВКонтакте">${ICONS.vk}</a>
             </div>
           </div>
           <div>
-            <h4>Магазин</h4>
+            <h4>Shop</h4>
             <ul>${CATEGORIES.slice(0, 6).map((c) => `<li><a href="shop.html?cat=${c.id}">${c.name}</a></li>`).join("")}</ul>
           </div>
           <div>
-            <h4>Помощь</h4>
+            <h4>Help</h4>
             <ul>
-              <li><a href="faq.html#delivery">Доставка</a></li>
-              <li><a href="faq.html#returns">Возврат</a></li>
-              <li><a href="faq.html">Вопросы и ответы</a></li>
-              <li><a href="account.html">Мои заказы</a></li>
-              <li><a href="contact.html">Связаться с нами</a></li>
+              <li><a href="faq.html#delivery">Shipping</a></li>
+              <li><a href="faq.html#returns">Returns</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="account.html">My orders</a></li>
+              <li><a href="contact.html">Contact us</a></li>
             </ul>
           </div>
           <div>
-            <h4>Контакты</h4>
+            <h4>Contact</h4>
             <ul>
-              <li>+7 (900) 123-45-67</li>
+              <li>+1 (555) 010-0123</li>
               <li>hello@lumea.example</li>
-              <li>Москва, ул. Цветочная, 12</li>
-              <li>Пн–Сб: 10:00–20:00</li>
+              <li>12 Flower St, Portland, OR</li>
+              <li>Mon–Sat: 10am–8pm</li>
             </ul>
           </div>
         </div>
         <div class="footer__bottom">
-          <span>© 2026 Lumea. Учебный проект — товары и цены вымышлены.</span>
-          <div class="pay"><span>VISA</span><span>MIR</span><span>СБП</span></div>
+          <span>© 2026 Lumea. Demo project: products and prices are made up.</span>
+          <div class="pay"><span>VISA</span><span>Mastercard</span><span>PayPal</span></div>
         </div>
       </div>
     </footer>`;
 
-  /* мобильное меню */
+  /* mobile menu */
   const drawer = $(".drawer");
   $$("[data-open-drawer]").forEach((b) => (b.onclick = () => drawer.classList.add("open")));
   $$("[data-close-drawer]").forEach((b) => (b.onclick = () => drawer.classList.remove("open")));
 
-  /* поиск с живыми подсказками */
+  /* search with live suggestions */
   const overlay = $(".search-overlay");
   const input = $("input", overlay);
   const results = $(".search-results", overlay);
@@ -281,17 +280,17 @@ function renderLayout() {
     if (q.length < 2) { results.innerHTML = ""; return; }
     const found = searchProducts(q).slice(0, 6);
     results.innerHTML = found.length
-      ? found.map((p) => `<a class="search-item" href="product.html?id=${p.id}">${img(p.imgs[0], 120)}<div><b>${p.name}</b><div class="muted">${rub(p.price)}</div></div></a>`).join("")
-      : `<p class="muted center">Ничего не нашлось</p>`;
+      ? found.map((p) => `<a class="search-item" href="product.html?id=${p.id}">${img(p.imgs[0], 120)}<div><b>${p.name}</b><div class="muted">${money(p.price)}</div></div></a>`).join("")
+      : `<p class="muted center">Nothing found</p>`;
   });
 
-  /* подписка */
+  /* newsletter */
   $$("[data-subscribe]").forEach((f) =>
     f.addEventListener("submit", (e) => {
       e.preventDefault();
       store.set("subscribed", $("input", f).value);
       f.reset();
-      toast("Спасибо за подписку! Ваш промокод: <b>LUMEA10</b>");
+      toast("Thanks for subscribing! Your code: <b>LUMEA10</b>");
     })
   );
 
@@ -305,7 +304,7 @@ function searchProducts(q) {
   );
 }
 
-/* ---------- Анимация появления ---------- */
+/* ---------- Reveal on scroll ---------- */
 function initReveal() {
   const els = $$(".reveal:not(.in)");
   if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("in")); return; }
@@ -315,11 +314,11 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
-/* корзина/избранное могли измениться в другой вкладке */
+/* cart or wishlist may have changed in another tab */
 window.addEventListener("storage", updateBadges);
 
 document.addEventListener("DOMContentLoaded", () => {
   renderLayout();
-  if (typeof initPage === "function") initPage(); // своя функция у каждой страницы
+  if (typeof initPage === "function") initPage(); // each page defines its own
   initReveal();
 });
