@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232f4a34%27 stroke-width=%272%27%3E%3Cpath d=%27M12 21V10M12 10C12 6 9 3 5 3c0 4 3 7 7 7zM12 13c0-4 3-7 7-7 0 4-3 7-7 7z%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,7 +51,7 @@
         <form class="cart" id="form" novalidate>
           <div>
             <div class="fieldset">
-              <h3>1. Contact details</h3>
+              <h2>1. Contact details</h2>
               <div class="form-grid">
                 <div class="form-group"><label>Name *</label><input class="field" name="name" value="${escapeHtml(user.name || "")}" required></div>
                 <div class="form-group"><label>Phone *</label><input class="field" name="phone" type="tel" placeholder="+1 555 000 0000" required></div>
@@ -58,7 +59,7 @@
               </div>
             </div>
             <div class="fieldset">
-              <h3>2. Shipping</h3>
+              <h2>2. Shipping</h2>
               <div class="options" id="delivery">
                 ${DELIVERY.map((d, i) => `<label class="option"><input type="radio" name="delivery" value="${d.id}" ${i ? "" : "checked"}><span><b>${d.name}</b><br><small class="muted">${d.note}</small></span></label>`).join("")}
               </div>
@@ -70,7 +71,7 @@
               </div>
             </div>
             <div class="fieldset">
-              <h3>3. Payment</h3>
+              <h2>3. Payment</h2>
               <div class="options">
                 <label class="option"><input type="radio" name="pay" value="card" checked><span><b>Card</b><br><small class="muted">Demo only: no money is charged</small></span></label>
                 <label class="option"><input type="radio" name="pay" value="paypal"><span><b>PayPal</b><br><small class="muted">Demo only</small></span></label>
@@ -84,7 +85,7 @@
           </div>
 
           <aside class="summary">
-            <h3>Order summary</h3>
+            <h2>Order summary</h2>
             <div class="mini-list">
               ${items.map(({ id, qty }) => { const p = getProduct(id); return `<div>${img(p.imgs[0], 100)}<span>${p.name} × ${qty}</span><b>${money(p.price * qty)}</b></div>`; }).join("")}
             </div>

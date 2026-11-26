@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232f4a34%27 stroke-width=%272%27%3E%3Cpath d=%27M12 21V10M12 10C12 6 9 3 5 3c0 4 3 7 7 7zM12 13c0-4 3-7 7-7 0 4-3 7-7 7z%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -153,24 +154,25 @@
 
       const best = [...PRODUCTS].sort((a, b) => b.reviews - a.reviews).slice(0, 4);
       $("#bestsellers").innerHTML = best.map(productCard).join("");
+      $$("#bestsellers .card__tag:not(.card__tag--sale)").forEach((t) => t.remove());
 
       const news = PRODUCTS.filter((p) => p.tag === "New" || p.oldPrice).slice(0, 4);
       $("#news").innerHTML = news.map(productCard).join("");
 
       $("#story-list").innerHTML = [
-        ["leaf", "Natural ingredients", "Plant power, backed by science."],
-        ["spark", "Visible results", "Effects confirmed by testing."],
-        ["bunny", "Cruelty free", "Never tested on animals."],
-        ["recycle", "Eco packaging", "Recyclable glass and paper."],
+        ["flask", "12 months per formula", "From research to bottle."],
+        ["shield", "Full ingredient lists", "On every product page."],
+        ["recycle", "Empties return", "Send bottles back, we reuse them."],
+        ["leaf", "A short line", "16 products, nothing extra."],
       ].map(([i, b, s]) => `<div class="story__item reveal">${ICONS[i]}<div><b>${b}</b><span>${s}</span></div></div>`).join("");
 
       $("#ingr").insertAdjacentHTML("beforeend", [
-        ["🌿", "#e3ebd9", "Aloe vera", "Soothes and hydrates"],
-        ["🍵", "#e7ecd8", "Green tea", "Fights daily stress"],
-        ["💧", "#e4ecef", "Hyaluronic acid", "Locks in moisture"],
-        ["🍊", "#f6e6d2", "Vitamin C", "Brings the glow"],
-        ["🌼", "#f5eed6", "Chamomile", "Calms redness"],
-      ].map(([e, bg, b, s]) => `<div class="ingr__item reveal"><div class="ph" style="background:${bg}">${e}</div><b>${b}</b><span>${s}</span></div>`).join(""));
+        ["aloe", "#e3ebd9", "Aloe vera", "Soothes and hydrates"],
+        ["tea", "#e7ecd8", "Green tea", "Fights daily stress"],
+        ["drop", "#e4ecef", "Hyaluronic acid", "Locks in moisture"],
+        ["citrus", "#f6e6d2", "Vitamin C", "Brings the glow"],
+        ["flower", "#f5eed6", "Chamomile", "Calms redness"],
+      ].map(([i, bg, b, s]) => `<div class="ingr__item reveal"><div class="ph" style="background:${bg}">${ICONS[i]}</div><b>${b}</b><span>${s}</span></div>`).join(""));
 
       $("#reviews").innerHTML = [
         ["Emily S.", "I've used the vitamin C serum for a month and my dark spots are clearly lighter. Already ordered a second bottle."],

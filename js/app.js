@@ -30,6 +30,10 @@ const ICONS = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
   tg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15zM9 13l9-6"/></svg>',
+  aloe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21V8M12 21c-1-5-4-8-7-9 1 4 3 7 7 9zM12 21c1-5 4-8 7-9-1 4-3 7-7 9zM12 8c-1.5-2-1.5-4 0-5 1.5 1 1.5 3 0 5z"/></svg>',
+  tea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M3 21h16"/><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4"/></svg>',
+  citrus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><path d="M12 6v12M6 12h12M7.8 7.8l8.4 8.4M16.2 7.8l-8.4 8.4"/></svg>',
+  flower: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10 3.5 12 3s2 3 0 6.5zM12 14.5c2 3.5 2 6 0 6.5s-2-3 0-6.5zM9.5 12C6 14 3.5 14 3 12s3-2 6.5 0zM14.5 12c3.5-2 6-2 6.5 0s-3 2-6.5 0z"/></svg>',
   vk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9c1 4 3 6 5 6V12c1 0 2 1 3 3h1.5c-.5-2-2-3-2.5-3.5 1-.5 2-2 2.5-3.5H15c-.5 1.5-2 3-3 3V9h-1.5v5"/></svg>',
 };
 
